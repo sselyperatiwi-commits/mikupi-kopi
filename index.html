@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Toko Mikupi - Menu Kopi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <b>☕ Toko Mikupi</b>
+    <span id="nav" class="hide">
+      <button onclick="show('menu')">Menu</button>
+      <button onclick="show('cart')">Keranjang (<span id="n">0</span>)</button>
+      <button onclick="location.reload()">Keluar</button>
+    </span>
+  </header>
+  <main>
+    <section id="login" class="box">
+      <h2>Login</h2>
+      <input id="u" placeholder="Username">
+      <input id="p" type="password" placeholder="Password">
+      <button onclick="login()">Masuk</button>
+      <p id="err"></p>
+      <small>Akun demo: admin / mikupi123</small>
+    </section>
+    <section id="menu" class="hide">
+      <h2>Menu Kopi</h2>
+      <input id="q" placeholder="Cari kopi..." oninput="draw()">
+      <div id="list" class="grid"></div>
+    </section>
+    <section id="cart" class="hide">
+      <div class="box">
+        <h2>Keranjang</h2>
+        <div id="items"></div>
+        <h3 id="total"></h3>
+        <input id="nama" placeholder="Nama pelanggan">
+        <input id="bayar" type="number" placeholder="Uang bayar (Rp)">
+        <button onclick="pay()">Bayar</button>
+        <p id="msg"></p>
+      </div>
+    </section>
+    <section id="struk" class="box hide"></section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
